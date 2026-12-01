@@ -4,16 +4,7 @@ ProctorLens is a web-based online exam creation and proctoring platform built wi
 
 ---
 
-## Current Status: Phase 2 Completed
 
-- **Phase 1 (Completed):** Project setup, normalized MySQL models, JWT auth, custom User roles (Admin, Teacher, Student).
-- **Phase 2 (Completed):** Teacher Exam Builder (Google Forms-like UI), MCQ questions with 2-6 options, single correct answer enforcement, drag/reorder, duplicate, schedule & duration in `Asia/Kolkata`, interactive Student Preview Mode, and Publish/Unpublish with attempt locking.
-- **Phase 3 (Upcoming):** Student exam flow (one-way navigation, server timer, auto-submit).
-- **Phase 4 (Upcoming):** Camera recording (MediaRecorder in 10s chunks) + proctor events.
-- **Phase 5 (Upcoming):** Results, answer key, teacher dashboard and recordings.
-- **Phase 6 (Upcoming):** Security hardening, tests, deployment.
-
----
 
 ## Workspace Structure
 
