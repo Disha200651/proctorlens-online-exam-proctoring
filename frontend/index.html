@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProctorLens — Institutional Exam & Proctoring Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-body">
+
+  <!-- ========================================== -->
+  <!-- Clean Professional Top Header Navigation  -->
+  <!-- ========================================== -->
+  <header class="app-topbar" id="appTopbar">
+    <div class="topbar-left">
+      <button type="button" class="btn-icon sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle navigation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="brand-badge-group">
+        <div class="brand-logo-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <circle cx="12" cy="11" r="3"></circle>
+          </svg>
+        </div>
+        <div class="brand-text-block">
+          <span class="brand-title">Proctor<span class="brand-title-accent">Lens</span></span>
+          <span class="brand-subtitle" id="topbarInstitutionName">Institutional Exam & Proctoring</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <!-- Session User Dropdown (Shown when logged in) -->
+      <div class="user-profile-menu hidden" id="userProfileMenu">
+        <button type="button" class="user-profile-btn" id="userProfileBtn">
+          <div class="user-avatar" id="topbarAvatar">U</div>
+          <div class="user-meta-block">
+            <span class="user-display-name" id="topbarUserName">User</span>
+            <span class="user-role-pill" id="topbarUserRole">ROLE</span>
+          </div>
+          <svg class="dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <!-- Dropdown Menu Card -->
+        <div class="dropdown-menu-card hidden" id="userDropdownMenuCard">
+          <div class="dropdown-header">
+            <strong id="dropdownFullName">User Name</strong>
+            <span class="dropdown-email" id="dropdownEmail">user@institution.edu</span>
+          </div>
+          <div class="dropdown-divider"></div>
+          <button type="button" class="dropdown-item" id="dropdownItemAccount">
+            <span class="dropdown-icon">👤</span> My Account & Batch
+          </button>
+          <button type="button" class="dropdown-item" id="dropdownItemChangePwd">
+            <span class="dropdown-icon">🔑</span> Change Password
+          </button>
+          <a href="http://127.0.0.1:8000/admin/" target="_blank" class="dropdown-item hidden" id="dropdownAdminLink">
+            <span class="dropdown-icon">⚙️</span> Django Admin Portal ↗
+          </a>
+          <div class="dropdown-divider"></div>
+          <button type="button" class="dropdown-item text-danger" id="dropdownItemLogout">
+            <span class="dropdown-icon">🚪</span> Sign Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- App Main Layout (Sidebar + Content Area)   -->
+  <!-- ========================================== -->
+  <div class="app-layout" id="appLayout">
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="app-sidebar hidden" id="appSidebar">
+      <div class="sidebar-inner">
+        <!-- Teacher Navigation Section -->
+        <div class="nav-section hidden" id="teacherNavSection">
+          <span class="nav-section-title">TEACHER PORTAL</span>
+          <nav class="sidebar-nav">
+            <button type="button" class="nav-link active" data-view="tabDashboard" id="navDashboardBtn">
+              <span class="nav-icon">📊</span>
+              <span class="nav-text">Dashboard</span>
+            </button>
+            <button type="button" class="nav-link" data-view="tabExams" id="navExamsBtn">
+              <span class="nav-icon">📝</span>
+              <span class="nav-text">Exams</span>
+            </button>
+            <button type="button" class="nav-link" data-view="tabStudents" id="navStudentsBtn">
+              <span class="nav-icon">👥</span>
+              <span class="nav-text">Students</span>
+            </button>
+            <button type="button" class="nav-link" data-view="tabAnalytics" id="navAnalyticsBtn">
+              <span class="nav-icon">📈</span>
+              <span class="nav-text">Analytics & Results</span>
+            </button>
+            <button type="button" class="nav-link" data-view="tabRecordings" id="navRecordingsBtn">
+              <span class="nav-icon">📹</span>
+              <span class="nav-text">Recordings</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Student Navigation Section -->
+        <div class="nav-section hidden" id="studentNavSection">
+          <span class="nav-section-title">STUDENT PORTAL</span>
+          <nav class="sidebar-nav">
+            <button type="button" class="nav-link" data-view="tabStudentExams" id="navStudentExamsBtn">
+              <span class="nav-icon">📝</span>
+              <span class="nav-text">My Exams</span>
+            </button>
+            <button type="button" class="nav-link" data-view="tabProfile" id="navStudentProfileBtn">
+              <span class="nav-icon">👤</span>
+              <span class="nav-text">My Profile & Batch</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+          <div class="system-status-indicator">
+            <span class="status-pulse-dot"></span>
+            <span class="status-text">Server Online (Asia/Kolkata)</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Container -->
+    <main class="app-main-content" id="appMainContent">
+
+      <!-- ========================================== -->
+      <!-- Authentication Card (Sign In / Sign Up)   -->
+      <!-- ========================================== -->
+      <section class="auth-wrapper" id="loginCard">
+        <div class="auth-card">
+          <div class="auth-header">
+            <div class="auth-logo-badge">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <circle cx="12" cy="11" r="3"></circle>
+              </svg>
+            </div>
+            <h2>Welcome to ProctorLens</h2>
+            <p>Secure online examinations, server-authoritative proctoring, and automated evaluation.</p>
+          </div>
+
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" id="authTabLogin">Sign In</button>
+            <button type="button" class="auth-tab" id="authTabSignup">Create Account</button>
+          </div>
+
+          <!-- Sign In Pane -->
+          <div class="auth-pane" id="authLoginPane">
+            <form id="loginForm" class="form-vertical">
+              <div class="form-group">
+                <label for="usernameInput" class="form-label">Username <span class="required">*</span></label>
+                <input type="text" id="usernameInput" name="username" class="form-control" placeholder="Enter username (e.g. teacher1, student1)" required autofocus>
+              </div>
+
+              <div class="form-group">
+                <label for="passwordInput" class="form-label">Password <span class="required">*</span></label>
+                <input type="password" id="passwordInput" name="password" class="form-control" placeholder="Enter your password" required>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Sign In</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Sign Up Pane -->
+          <div class="auth-pane hidden" id="authSignupPane">
+            <form id="signupForm" class="form-vertical">
+              <div class="form-row-2col">
+                <div class="form-group">
+                  <label for="signupUsername" class="form-label">Username <span class="required">*</span></label>
+                  <input type="text" id="signupUsername" class="form-control" placeholder="e.g. rohit_sharma" required>
+                </div>
+                <div class="form-group">
+                  <label for="signupEmail" class="form-label">Email Address <span class="required">*</span></label>
+                  <input type="email" id="signupEmail" class="form-control" placeholder="e.g. rohit@school.edu" required>
+                </div>
+              </div>
+
+              <div class="form-row-2col">
+                <div class="form-group">
+                  <label for="signupFirstName" class="form-label">First Name</label>
+                  <input type="text" id="signupFirstName" class="form-control" placeholder="e.g. Rohit">
+                </div>
+                <div class="form-group">
+                  <label for="signupLastName" class="form-label">Last Name</label>
+                  <input type="text" id="signupLastName" class="form-control" placeholder="e.g. Sharma">
+                </div>
+              </div>
+
+              <div class="form-row-2col">
+                <div class="form-group">
+                  <label class="form-label">I am a <span class="required">*</span></label>
+                  <div class="auth-role-selector">
+                    <button type="button" class="role-pill active" data-role="STUDENT" id="roleBtnStudent">
+                      <span>🎓 Student</span>
+                    </button>
+                    <button type="button" class="role-pill" data-role="TEACHER" id="roleBtnTeacher">
+                      <span>👨‍🏫 Teacher</span>
+                    </button>
+                  </div>
+                  <input type="hidden" id="signupRole" value="STUDENT">
+                </div>
+                <div class="form-group" id="signupStudentIdGroup">
+                  <label for="signupStudentId" class="form-label">Roll / Student ID</label>
+                  <input type="text" id="signupStudentId" class="form-control" placeholder="e.g. STU2026-042">
+                </div>
+              </div>
+
+              <div class="form-group" id="signupClassBatchGroup">
+                <label for="signupClassBatch" class="form-label">Class / Batch</label>
+                <select id="signupClassBatch" class="form-control">
+                  <option value="">-- Select Class / Batch --</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="signupPassword" class="form-label">Password <span class="required">*</span></label>
+                <input type="password" id="signupPassword" class="form-control" placeholder="Minimum 8 characters" required>
+              </div>
+
+              <div class="modal-error-box hidden" id="signupErrorBox"></div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-block" id="signupBtn">Create Account</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- View 1: Teacher Dashboard Overview         -->
+      <!-- ========================================== -->
+      <section class="view-panel hidden" id="tabDashboard">
+        <div class="view-header-row">
+          <div>
+            <h1 class="view-title">Dashboard Overview</h1>
+            <p class="view-desc">High-level institutional exam statistics, live status, and recent activity.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnDashboardCreateExam">
+            <span>+ Create New Exam</span>
+          </button>
+        </div>
+
+        <!-- KPI Metric Cards Grid -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-card-header">
+              <span class="metric-title">TOTAL EXAMS</span>
+              <span class="metric-icon-bubble bubble-primary">📝</span>
+            </div>
+            <strong class="metric-value" id="dashTotalExams">0</strong>
+            <span class="metric-sub" id="dashDraftExams">0 Drafts</span>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-card-header">
+              <span class="metric-title">LIVE NOW</span>
+              <span class="metric-icon-bubble bubble-success">🟢</span>
+            </div>
+            <strong class="metric-value text-success" id="dashLiveExams">0</strong>
+            <span class="metric-sub">Active testing windows</span>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-card-header">
+              <span class="metric-title">TOTAL STUDENTS</span>
+              <span class="metric-icon-bubble bubble-info">👥</span>
+            </div>
+            <strong class="metric-value" id="dashTotalStudents">0</strong>
+            <span class="metric-sub">Registered student accounts</span>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-card-header">
+              <span class="metric-title">PLATFORM AVERAGE</span>
+              <span class="metric-icon-bubble bubble-warning">🏆</span>
+            </div>
+            <strong class="metric-value" id="dashPlatformAvg">0.00</strong>
+            <span class="metric-sub">Completed submissions average</span>
+          </div>
+        </div>
+
+        <!-- 2-Column Dashboard Body -->
+        <div class="dashboard-split-grid">
+          <!-- Left Column: Active & Scheduled Exams -->
+          <div class="card-panel">
+            <div class="card-panel-header">
+              <h3>Active & Upcoming Examinations</h3>
+              <button type="button" class="btn btn-sm btn-outline" id="btnViewAllExams">View All Exams →</button>
+            </div>
+            <div class="panel-list-container" id="dashActiveExamsList">
+              <div class="empty-state">Loading active exams...</div>
+            </div>
+          </div>
+
+          <!-- Right Column: Recent Activity Feed -->
+          <div class="card-panel">
+            <div class="card-panel-header">
+              <h3>Recent Student Activity & Violations</h3>
+              <span class="badge-subtle">Real-time</span>
+            </div>
+            <div class="panel-list-container" id="dashActivityFeed">
+              <div class="empty-state">Loading activity feed...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- View 2: Teacher Exams Management           -->
+      <!-- ========================================== -->
+      <section class="view-panel hidden" id="tabExams">
+        <div class="view-header-row">
+          <div>
+            <h1 class="view-title">Examinations</h1>
+            <p class="view-desc">Create, schedule, configure proctoring settings, and publish exams to classes.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="openCreateExamModalBtn">
+            <span>+ Create New Exam</span>
+          </button>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="filter-pills-row">
+            <button type="button" class="filter-pill active" data-filter="">All Exams</button>
+            <button type="button" class="filter-pill" data-filter="DRAFT">Draft</button>
+            <button type="button" class="filter-pill" data-filter="PUBLISHED">Published</button>
+          </div>
+          <div class="search-input-wrapper">
+            <input type="text" id="examsSearchInput" class="form-control form-control-sm" placeholder="🔍 Search exam title...">
+          </div>
+        </div>
+
+        <div class="exams-grid" id="examsListContainer">
+          <div class="empty-state">Loading exams...</div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- View 3: Teacher Students Management        -->
+      <!-- ========================================== -->
+      <section class="view-panel hidden" id="tabStudents">
+        <div class="view-header-row">
+          <div>
+            <h1 class="view-title">Registered Students</h1>
+            <p class="view-desc">View all student profiles, verify class batches, and update student credentials.</p>
+          </div>
+          <div class="student-count-chip" id="studentsTotalCountChip">
+            <span>Total Students: <strong id="totalStudentsCount">0</strong></span>
+          </div>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="filter-inputs-group">
+            <input type="text" id="studentsSearchInput" class="form-control" placeholder="🔍 Search student by name, roll ID, or email..." style="min-width:280px;">
+            <select id="studentsBatchFilter" class="form-control" style="max-width:260px;">
+              <option value="">All Class Batches</option>
+            </select>
+            <button type="button" class="btn btn-secondary btn-sm" id="openCreateClassModalBtn">+ Create Class Batch</button>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="data-table" id="teacherStudentsTable">
+              <thead>
+                <tr>
+                  <th>Student Name</th>
+                  <th>Roll / Student ID</th>
+                  <th>Email</th>
+                  <th>Class / Batch</th>
+                  <th>Date Joined</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="teacherStudentsTableBody">
+                <tr><td colspan="6" class="text-center" style="padding:40px;color:var(--text-muted);">Loading students...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- View 4: Teacher Analytics & Results        -->
+      <!-- ========================================== -->
+      <section class="view-panel hidden" id="tabAnalytics">
+        <div class="view-header-row">
+          <div>
+            <h1 class="view-title">Exam Results & Analytics</h1>
+            <p class="view-desc">Select an exam to review overall pass rates, student score tables, and export results.</p>
+          </div>
+          <div class="analytics-exam-selector-wrap">
+            <select id="analyticsExamSelector" class="form-control">
+              <option value="">-- Select an Exam to Review --</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="analyticsEmptyPrompt" class="empty-state-card">
+          <div style="font-size:2.5rem;margin-bottom:12px;">📊</div>
+          <h3>Select an Exam Above</h3>
+          <p>Choose any published exam from the dropdown to see analytics, student scores, and proctoring metrics.</p>
+        </div>
+
+        <div id="analyticsContentWrapper" class="hidden">
+          <!-- Dynamic Analytics Rendered Here -->
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- View 5: Teacher Recordings Management      -->
+      <!-- ========================================== -->
+      <section class="view-panel hidden" id="tabRecordings">
+        <div class="view-header-row">
+          <div>
+            <h1 class="view-title">Webcam Recordings & Proctoring Audits</h1>
+            <p class="view-desc">Review student webcam recordings and inspect flagged security violations.</p>
+          </div>
+          <div class="search-input-wrapper">
+            <select id="recordingsReviewFilter" class="form-control form-control-sm">
+              <option value="">All Review Statuses</option>
+              <option value="PENDING">Pending Review</option>
+              <option value="REVIEWED">Reviewed / Clear</option>
+              <option value="SUSPICIOUS">Flagged Suspicious</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="data-table" id="recordingsTable">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Exam Title</th>
+                  <th>Attempt #</th>
+                  <th>Clip</th>
+                  <th>Violations</th>
+                  <th>Review Status</th>
+                  <th style="text-align:right;">Audit Action</th>
+                </tr>
+              </thead>
+              <tbody id="recordingsTableBody">
+                <tr><td colspan="7" class="text-center" style="padding:40px;color:var(--text-muted);">Loading recordings...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- View 6: Google Forms-like Exam Builder     -->
+      <!-- ========================================== -->
+      <section class="view-panel hidden" id="tabBuilder">
+        <div class="builder-top-bar">
+          <button type="button" class="btn btn-outline btn-sm" id="backToExamsBtn">← Back to Exams</button>
+          <div class="builder-status-badge" id="builderExamStatus">DRAFT</div>
+          <div class="builder-top-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="previewInBuilderBtn">👁 Preview Mode</button>
+            <button type="button" class="btn btn-primary btn-sm" id="openPublishModalBtn">🚀 Publish Exam</button>
+          </div>
+        </div>
+
+        <div class="card-panel builder-header-panel">
+          <input type="text" id="builderExamTitle" class="builder-input-title" placeholder="Untitled Examination Title" required>
+          <textarea id="builderExamDesc" class="builder-input-desc" placeholder="Exam description (e.g. Midterm Examination for Grade 10)"></textarea>
+          <textarea id="builderExamInstructions" class="builder-input-instructions" placeholder="Special instructions for students (e.g. Keep camera turned on. Calculator prohibited.)"></textarea>
+        </div>
+
+        <details class="settings-accordion" id="builderSettingsAccordion" open>
+          <summary class="settings-accordion-header">
+            <span>⚙ Exam Schedule, Duration & Proctoring Configuration</span>
+          </summary>
+          <div class="settings-grid">
+            <div class="form-group">
+              <label for="settingDuration" class="form-label">Duration (minutes) <span class="required">*</span></label>
+              <input type="number" id="settingDuration" class="form-control" min="1" max="600" value="30" required>
+            </div>
+            <div class="form-group">
+              <label for="settingPassingMarks" class="form-label">Passing Marks</label>
+              <input type="number" id="settingPassingMarks" class="form-control" min="0" step="0.5" value="0">
+            </div>
+            <div class="form-group">
+              <label for="settingStartsAt" class="form-label">Start Window (Asia/Kolkata) <span class="required">*</span></label>
+              <input type="datetime-local" id="settingStartsAt" class="form-control" required step="60">
+            </div>
+            <div class="form-group">
+              <label for="settingEndsAt" class="form-label">End Window (Asia/Kolkata) <span class="required">*</span></label>
+              <input type="datetime-local" id="settingEndsAt" class="form-control" required step="60">
+            </div>
+            <div class="form-group">
+              <label for="settingMaxAttempts" class="form-label">Max Attempts <span class="required">*</span></label>
+              <input type="number" id="settingMaxAttempts" class="form-control" min="1" max="20" value="1" required>
+            </div>
+            <div class="form-group">
+              <label for="settingViolationLimit" class="form-label">Violation Limit (Auto-Submit)</label>
+              <input type="number" id="settingViolationLimit" class="form-control" min="1" placeholder="e.g. 3 (leave blank for unlimited)">
+            </div>
+
+            <div class="settings-checkboxes">
+              <label class="custom-checkbox">
+                <input type="checkbox" id="settingCameraMandatory" checked>
+                <span>Camera Mandatory (Requires WebM clip recording)</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" id="settingShuffleQuestions">
+                <span>Shuffle Questions for each student</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" id="settingShuffleOptions">
+                <span>Shuffle Options per question</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" id="settingShowResults">
+                <span>Show Results Immediately after submission</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" id="settingShowAnswerKey">
+                <span>Show Answer Key after submission</span>
+              </label>
+            </div>
+
+            <div class="settings-save-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="saveExamSettingsBtn">Save Exam Settings</button>
+              <span class="save-status-msg" id="settingsSaveStatus"></span>
+            </div>
+          </div>
+        </details>
+
+        <div class="questions-section">
+          <div class="questions-header">
+            <h3>Examination Questions (<span id="builderQuestionCount">0</span>)</h3>
+            <span class="total-marks-label">Total Marks: <strong id="builderTotalMarks">0</strong></span>
+          </div>
+
+          <div id="builderQuestionsList" class="builder-questions-list"></div>
+
+          <div class="add-question-toolbar">
+            <button type="button" class="btn btn-primary" id="addQuestionBtn">+ Add MCQ Question</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- View 7: Student Preview Simulator          -->
+      <!-- ========================================== -->
+      <section class="view-panel hidden" id="tabPreview">
+        <div class="preview-mode-banner">
+          <span class="preview-icon">👁</span>
+          <div>
+            <strong>Teacher Preview Mode</strong> — Take the exam exactly as a student would. No attempt data or responses will be stored.
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="exitPreviewBtn">Exit Preview</button>
+        </div>
+
+        <div class="preview-container" id="previewContainer"></div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- View 8: Student Assigned Exams Dashboard   -->
+      <!-- ========================================== -->
+      <section class="view-panel hidden" id="tabStudentExams">
+        <div class="view-header-row">
+          <div>
+            <h1 class="view-title">My Assigned Exams</h1>
+            <p class="view-desc">All tests assigned to your class batch. Start live tests within the active scheduled window.</p>
+          </div>
+        </div>
+
+        <!-- Student Batch Warning Alert -->
+        <div class="alert-box alert-warning hidden" id="dashboardBatchWarning">
+          <span>⚠️ You are not enrolled in a Class / Batch yet. Select your class batch in your profile to view class-assigned exams.</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnGoToSessionToAssign">Select Batch</button>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="filter-pills-row">
+            <button type="button" class="filter-pill active" data-student-filter="">All Tests</button>
+            <button type="button" class="filter-pill" data-student-filter="LIVE">Live Now</button>
+            <button type="button" class="filter-pill" data-student-filter="SCHEDULED">Upcoming</button>
+            <button type="button" class="filter-pill" data-student-filter="COMPLETED">Completed</button>
+          </div>
+        </div>
+
+        <div class="exams-grid" id="studentExamsListContainer">
+          <div class="empty-state">Loading assigned exams...</div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- View 9: Student Live Exam Session (Engine) -->
+      <!-- ========================================== -->
+      <section class="view-panel hidden" id="tabStudentLiveExam">
+        <!-- Kiosk Mode: appears only when full-screen has been exited -->
+        <button type="button" class="fullscreen-reentry-btn hidden" id="btnReenterFullscreen"
+                title="The proctored exam must run in full-screen mode">
+          ⛶ Re-enter Fullscreen
+        </button>
+
+        <!-- Floating Webcam PIP Proctor Box -->
+        <div class="webcam-pip-container hidden" id="webcamPipContainer">
+          <video id="proctorWebcamVideo" autoplay playsinline muted></video>
+          <div class="webcam-pip-badge">
+            <span class="pip-rec-dot"></span>
+            <span>PROCTOR ACTIVE</span>
+          </div>
+        </div>
+
+        <!-- Live Session Top Status Bar -->
+        <div class="student-exam-top-bar">
+          <div>
+            <h2 id="liveExamTitle" class="live-exam-title">Exam Title</h2>
+            <span class="exam-proctor-pill">🔒 Server-Authoritative Proctoring Active</span>
+          </div>
+          <div class="live-timer-container">
+            <span class="timer-label">Time Remaining</span>
+            <div class="live-timer-clock" id="liveTimerClock">--:--</div>
+          </div>
+        </div>
+
+        <div id="liveQuestionContainer"></div>
+        <div id="liveExamCompletedContainer" class="hidden"></div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- View 10: Student / User Profile View       -->
+      <!-- ========================================== -->
+      <section class="view-panel hidden" id="tabProfile">
+  <div class="profile-page-wrapper" style="max-width: 900px; margin: 0 auto; padding: 12px 0 24px 0;">
+    
+    <!-- Profile Header Card -->
+    <div class="card-panel" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px; margin-bottom: 24px;">
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <div class="profile-avatar-large" style="width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, var(--primary, #4f46e5), #6366f1); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 700; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);">
+          <span id="profileAvatarText">S</span>
+        </div>
+        <div>
+          <h2 id="profileFullName" style="font-size: 1.4rem; font-weight: 700; color: var(--text-main, #1e293b); margin: 0 0 4px 0;">Student Name</h2>
+          <p id="profileEmail" style="font-size: 0.9rem; color: var(--text-muted, #64748b); margin: 0 0 8px 0;">student@gmail.com</p>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <span class="badge-status-chip badge-reviewed" id="profileRole" style="font-size: 0.75rem; text-transform: uppercase; font-weight: 600;">STUDENT</span>
+            <span class="badge-status-chip" id="profileInstitution" style="font-size: 0.75rem; background: var(--bg-subtle, #f1f5f9); color: var(--text-muted, #475569);">Main Institution</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="btnProfileBack" style="display: flex; align-items: center; gap: 6px;">
+        ← Back to My Exams
+      </button>
+    </div>
+
+    <!-- 2-Column Info Grid -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 24px; margin-bottom: 24px;">
+      
+      <!-- Card 1: Account Credentials -->
+      <div class="card-panel" style="padding: 24px;">
+        <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; border-bottom: 1px solid var(--border-color, #e2e8f0); padding-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+          👤 Account Credentials
+        </h3>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem;">
+            <span style="color: var(--text-muted, #64748b);">Username</span>
+            <strong id="profileUsername" style="color: var(--text-main, #0f172a);">-</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem;">
+            <span style="color: var(--text-muted, #64748b);">Institutional Email</span>
+            <span id="profileEmailDisplay" style="font-weight: 500;">-</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem;">
+            <span style="color: var(--text-muted, #64748b);">Role Privileges</span>
+            <span style="font-weight: 600; color: var(--primary, #4f46e5);">Standard Student</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Academic Batch Settings -->
+      <div class="card-panel" style="padding: 24px;" id="profileClassBatchItem">
+        <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; border-bottom: 1px solid var(--border-color, #e2e8f0); padding-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+          🎓 Class & Batch Enrollment
+        </h3>
+        <div style="margin-bottom: 16px;">
+          <div style="font-size: 0.85rem; color: var(--text-muted, #64748b); margin-bottom: 4px;">Currently Enrolled Batch:</div>
+          <div id="profileClassBatch" style="font-size: 1.1rem; font-weight: 700; color: var(--primary, #4f46e5);">-</div>
+        </div>
+        
+        <div style="background: var(--bg-subtle, #f8fafc); border: 1px dashed var(--border-color, #cbd5e1); border-radius: 8px; padding: 14px; margin-top: 12px;" id="studentBatchNotice">
+          <label style="display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-main, #334155); margin-bottom: 8px;">
+            Select or Update Class / Batch:
+          </label>
+          <div style="display: flex; gap: 10px;">
+            <select id="sessionBatchSelect" class="form-control" style="flex: 1; font-size: 0.88rem;">
+              <option value="">-- Choose Your Class Batch --</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="btnAssignBatch" style="white-space: nowrap;">Save Batch</button>
+          </div>
+          <p style="font-size: 0.78rem; color: var(--text-muted, #64748b); margin: 8px 0 0 0;">
+            ℹ Enrolling in your class batch enables automatic assignment of scheduled exams published by teachers[cite: 1, 14, 25].
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Security & Session Control Panel -->
+    <div class="card-panel" style="padding: 24px;">
+      <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; border-bottom: 1px solid var(--border-color, #e2e8f0); padding-bottom: 10px;">
+        🔐 Security & Active Session Actions
+      </h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+        <button type="button" class="btn btn-secondary" id="openPwdModalBtn" style="display: flex; align-items: center; gap: 8px;">
+          🔑 Change Password
+        </button>
+        <button type="button" class="btn btn-outline" id="refreshBtn" style="display: flex; align-items: center; gap: 8px;">
+          🔄 Refresh Token
+        </button>
+        <button type="button" class="btn btn-danger-outline" id="logoutBtn" style="display: flex; align-items: center; gap: 8px; margin-left: auto;">
+          🚪 Sign Out
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    </main>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODALS (All properly styled with backdrop) -->
+  <!-- ========================================== -->
+
+  <!-- Modal 1: Create Exam -->
+  <div class="modal-backdrop hidden" id="createExamModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Create New Examination</h3>
+        <button type="button" class="close-modal-btn" id="closeCreateExamModalBtn">&times;</button>
+      </div>
+      <form id="createExamForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="createExamTitle" class="form-label">Exam Title <span class="required">*</span></label>
+            <input type="text" id="createExamTitle" class="form-control" placeholder="e.g. Mathematics Midterm Exam" required autofocus>
+          </div>
+          <div class="form-group">
+            <label for="createExamDesc" class="form-label">Description</label>
+            <input type="text" id="createExamDesc" class="form-control" placeholder="e.g. Unit 1 to Unit 4 MCQ Test">
+          </div>
+          <div class="form-group">
+            <label for="createExamDuration" class="form-label">Duration (minutes) <span class="required">*</span></label>
+            <input type="number" id="createExamDuration" class="form-control" min="1" max="600" value="30" required>
+          </div>
+          <div class="form-group">
+            <label for="createExamStartsAt" class="form-label">Start Window (Asia/Kolkata) <span class="required">*</span></label>
+            <input type="datetime-local" id="createExamStartsAt" class="form-control" required step="60">
+          </div>
+          <div class="form-group">
+            <label for="createExamEndsAt" class="form-label">End Window (Asia/Kolkata) <span class="required">*</span></label>
+            <input type="datetime-local" id="createExamEndsAt" class="form-control" required step="60">
+          </div>
+          <div class="modal-error-box hidden" id="createExamErrorBox"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelCreateExamBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="confirmCreateExamBtn">Create Draft Exam</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Publish & Assign Exam -->
+  <div class="modal-backdrop hidden" id="publishModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Publish & Assign Examination</h3>
+        <button type="button" class="close-modal-btn" id="closePublishModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Assign this exam to a class/batch. Once published, students in the batch can view and take it during the scheduled window.</p>
+        <div class="form-group">
+          <label for="publishClassSelect" class="form-label">Assign to Class / Batch</label>
+          <select id="publishClassSelect" class="form-control">
+            <option value="">-- Select Class Batch --</option>
+          </select>
+        </div>
+        <div class="alert-box alert-warning">
+          <strong>Locking Rule:</strong> Once any student begins an attempt, exam questions cannot be edited or reordered.
+        </div>
+        <div class="modal-error-box hidden" id="publishErrorBox"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="cancelPublishBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirmPublishBtn">Confirm & Publish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: System Check (Camera & Permissions) -->
+  <div class="modal-backdrop hidden" id="systemCheckModal">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h3>Proctoring Verification & System Check</h3>
+        <button type="button" class="close-modal-btn" id="closeSystemCheckBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">This examination requires active camera recording and security monitoring.</p>
+        
+        <div class="camera-preview-box" style="width: 100%; height: 180px; background: #000; border-radius: 8px; overflow: hidden; position: relative; flex-shrink: 0; margin-bottom: 8px;">
+          <video id="systemCheckVideo" autoplay playsinline muted style="width: 100%; height: 100%; object-fit: contain; display: block;"></video>
+          <div class="camera-preview-overlay" id="cameraStatusOverlay">
+            <span id="cameraStatusText">Connecting Camera...</span>
+          </div>
+        </div>
+
+        <div class="system-check-list">
+          <div class="check-item" id="checkCameraItem">
+            <span class="check-icon">📷</span>
+            <div class="check-info">
+              <strong>Webcam Stream</strong>
+              <span class="check-sub" id="checkCameraSub">Requesting camera access...</span>
+            </div>
+            <span class="check-badge pending" id="checkCameraBadge">Checking</span>
+          </div>
+          <div class="check-item">
+            <span class="check-icon">🛡️</span>
+            <div class="check-info">
+              <strong>Anti-Cheating Monitoring</strong>
+              <span class="check-sub">Tab switch, window blur, and fullscreen exit are logged</span>
+            </div>
+            <span class="check-badge ready">Monitored</span>
+          </div>
+        </div>
+
+        <label class="consent-checkbox-label">
+          <input type="checkbox" id="consentProctorCheckbox">
+          <span>I acknowledge and consent to continuous webcam recording in 10-second encrypted video chunks and real-time proctor event monitoring during this exam session.</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="cancelSystemCheckBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmStartExam" disabled>I Agree — Begin Exam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Exam Analytics & Results Modal -->
+  <div class="modal-backdrop hidden" id="examResultsModal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="analyticsModalTitle">Exam Results & Analytics</h3>
+          <span class="modal-sub" id="analyticsModalSub">Performance stats, student submissions, and proctoring metrics.</span>
+        </div>
+        <button type="button" class="close-modal-btn" id="closeExamResultsBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="analytics-metrics-grid" id="analyticsMetricsGrid">
+          <div class="metric-card">
+            <span class="metric-title">Total Assigned</span>
+            <strong class="metric-value" id="metricAssigned">0</strong>
+            <span class="metric-note" id="metricNotAttempted">0 Not Attempted</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-title">Completed Submissions</span>
+            <strong class="metric-value" id="metricCompleted">0</strong>
+            <span class="metric-note" id="metricInProgress">0 In Progress</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-title">Average Score</span>
+            <strong class="metric-value" id="metricAvgScore">0.00</strong>
+            <span class="metric-note" id="metricScoreRange">High: 0.00 / Low: 0.00</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-title">Pass Rate</span>
+            <strong class="metric-value" id="metricPassRate">0%</strong>
+            <span class="metric-note" id="metricPassCount">0 / 0 Students</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-title">Proctoring Violations</span>
+            <strong class="metric-value text-danger" id="metricViolations">0</strong>
+            <span class="metric-note" id="metricSuspicious">0 Flagged Suspicious</span>
+          </div>
+        </div>
+
+        <div class="results-toolbar">
+          <div class="results-filters">
+            <input type="text" id="resultsSearchInput" placeholder="🔍 Search student name, roll number, or username..." class="form-control form-control-sm" style="min-width:240px;">
+            <select id="resultsStatusFilter" class="form-control form-control-sm" style="max-width:180px;">
+              <option value="">All Statuses</option>
+              <option value="SUBMITTED">Submitted</option>
+              <option value="AUTO_SUBMITTED">Auto-Submitted</option>
+              <option value="IN_PROGRESS">In Progress</option>
+            </select>
+            <select id="resultsReviewFilter" class="form-control form-control-sm" style="max-width:180px;">
+              <option value="">All Review States</option>
+              <option value="PENDING">Pending Review</option>
+              <option value="REVIEWED">Reviewed / Clear</option>
+              <option value="SUSPICIOUS">Flagged Suspicious</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnExportCSV">
+            📥 Download CSV
+          </button>
+        </div>
+
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="data-table" id="studentResultsTable">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Roll / ID</th>
+                  <th>Class / Batch</th>
+                  <th>Status</th>
+                  <th>Score / Max</th>
+                  <th>Violations</th>
+                  <th>Review Status</th>
+                  <th style="text-align:right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="studentResultsTableBody">
+                <tr><td colspan="8" class="text-center" style="padding:30px;color:var(--text-muted);">Loading student results...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="closeExamResultsBottomBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Student Attempt Review & Video Playback -->
+  <div class="modal-backdrop hidden" id="attemptReviewModal">
+    <div class="modal-card modal-xl">
+      <div class="modal-header">
+        <div>
+          <h3 id="reviewModalTitle">Student Attempt Review</h3>
+          <span class="modal-sub" id="reviewModalSub">Video recording playback, anti-cheating audit timeline, and answer key sheet.</span>
+        </div>
+        <button type="button" class="close-modal-btn" id="closeAttemptReviewBtn">&times;</button>
+      </div>
+      <div class="modal-body review-modal-body">
+        <!-- Left Column: Video & Timeline -->
+        <div class="review-left-column">
+          <div class="video-player-box">
+            <h4 style="margin:0 0 8px 0;display:flex;justify-content:space-between;align-items:center;">
+              <span>📹 Webcam Recording</span>
+              <span id="currentChunkIndicator" class="badge-chunk">No video</span>
+            </h4>
+            <video id="reviewVideoPlayer" controls playsinline style="width:100%;background:#0f172a;border-radius:6px;max-height:260px;"></video>
+            <div id="videoNoStreamNotice" class="hidden" style="padding:40px;text-align:center;background:var(--bg-subtle);border-radius:6px;color:var(--text-muted);font-size:0.9rem;">
+              No recording clips uploaded for this attempt.
+            </div>
+            <div class="chunk-playlist" id="chunkPlaylistContainer">
+            </div>
+
+          </div>
+
+          <div class="proctor-timeline-box">
+            <h4 style="margin:0 0 10px 0;display:flex;justify-content:space-between;align-items:center;">
+              <span>🛡️ Proctoring Violations Timeline</span>
+              <span class="badge-violations-count" id="timelineViolationsCount">0 Events</span>
+            </h4>
+            <div class="proctor-timeline-list" id="proctorTimelineList"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Score, Status & Answer Sheet -->
+        <div class="review-right-column">
+          <div class="attempt-summary-card">
+            <div class="summary-top-row">
+              <div>
+                <h4 id="reviewStudentName" style="margin:0 0 4px 0;">Student Name</h4>
+                <div class="student-meta-sub" id="reviewStudentMeta">Username • Roll: S01 • Batch: Grade 10-A</div>
+              </div>
+              <div class="summary-score-box">
+                <span class="score-num" id="reviewScoreVal">0.00</span>
+                <span class="score-sub" id="reviewMaxMarks">/ 0.00</span>
+                <div id="reviewPassBadge" class="badge-status-chip">PASSED</div>
+              </div>
+            </div>
+
+            <div class="review-decision-bar">
+              <span class="decision-label">Review Decision:</span>
+              <div class="decision-buttons">
+                <button type="button" class="btn btn-sm btn-decision btn-reviewed" id="btnMarkReviewed">✅ Mark Clear / Reviewed</button>
+                <button type="button" class="btn btn-sm btn-decision btn-suspicious" id="btnMarkSuspicious">⚠️ Flag Suspicious</button>
+                <button type="button" class="btn btn-sm btn-decision btn-pending" id="btnMarkPending">↺ Pending</button>
+              </div>
+              <div class="review-meta-status" id="reviewMetaStatusText">Status: PENDING</div>
+            </div>
+          </div>
+
+          <div class="review-answers-section">
+            <h4 style="margin:0 0 12px 0;">📝 Question-by-Question Answer Sheet</h4>
+            <div class="review-answers-list" id="reviewAnswersList"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="closeAttemptReviewBottomBtn">Close Review</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Teacher Edit Student Profile / Batch -->
+  <div class="modal-backdrop hidden" id="editStudentModal">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3>Edit Student Profile & Batch</h3>
+        <button type="button" class="close-modal-btn" id="closeEditStudentModalBtn">&times;</button>
+      </div>
+      <form id="editStudentForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Student Username</label>
+            <input type="text" id="editStudentUsername" class="form-control" readonly disabled>
+          </div>
+          <div class="form-group">
+            <label for="editStudentRollId" class="form-label">Roll / Student ID</label>
+            <input type="text" id="editStudentRollId" class="form-control" placeholder="e.g. STU2026-042">
+          </div>
+          <div class="form-group">
+            <label for="editStudentBatchSelect" class="form-label">Assign Class / Batch</label>
+            <select id="editStudentBatchSelect" class="form-control">
+              <option value="">-- No Class Batch Assigned --</option>
+            </select>
+          </div>
+          <div class="modal-error-box hidden" id="editStudentErrorBox"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelEditStudentBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveEditStudentBtn">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 7: Change Password -->
+  <div class="modal-backdrop hidden" id="pwdModalCard">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3>Change Password</h3>
+        <button type="button" class="close-modal-btn" id="closePwdCardBtn">&times;</button>
+      </div>
+      <form id="changePwdForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="currentPwdInput" class="form-label">Current Password <span class="required">*</span></label>
+            <input type="password" id="currentPwdInput" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="newPwdInput" class="form-label">New Password <span class="required">*</span></label>
+            <input type="password" id="newPwdInput" class="form-control" required placeholder="Minimum 8 characters">
+          </div>
+          <div class="modal-error-box hidden" id="pwdErrorBox"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelPwdBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="savePwdBtn">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 8: Create Class / Batch -->
+  <div class="modal-backdrop hidden" id="createClassModal">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3>Create New Class / Batch</h3>
+        <button type="button" class="close-modal-btn" id="closeCreateClassModalBtn">&times;</button>
+      </div>
+      <form id="createClassForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="createClassName" class="form-label">Class / Batch Name <span class="required">*</span></label>
+            <input type="text" id="createClassName" class="form-control" placeholder="e.g. Batch 2026-B, Grade 10-A" required autofocus>
+          </div>
+          <div class="form-group">
+            <label for="createClassYear" class="form-label">Academic Year</label>
+            <input type="text" id="createClassYear" class="form-control" placeholder="e.g. 2026-2027">
+          </div>
+          <div class="form-group">
+            <label for="createClassDesc" class="form-label">Description</label>
+            <input type="text" id="createClassDesc" class="form-control" placeholder="e.g. Science stream students">
+          </div>
+          <div class="modal-error-box hidden" id="createClassErrorBox"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelCreateClassBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="confirmCreateClassBtn">Create Class Batch</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- Global Toast Notification Banner -->
+  <div class="toast-message hidden" id="toastMessage"></div>
+
+  <script src="app.jS?v=2"></script>
+</body>
+</html>

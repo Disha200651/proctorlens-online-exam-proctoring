@@ -1,0 +1,29 @@
+# Environment & Secrets
+.env
+backend/.env
+**/.env
+!.env.example
+!backend/.env.example
+
+# Python & Virtual Environments
+.venv/
+venv/
+backend/.venv/
+backend/venv/
+__pycache__/
+*.py[cod]
+
+# Django Media, Recordings & Local DB
+backend/media/
+backend/staticfiles/
+*.sqlite3
+*.webm
+*.mp4
+
+# Archives & Temporary Workspace Files
+*.zip
+.tree.txt
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
